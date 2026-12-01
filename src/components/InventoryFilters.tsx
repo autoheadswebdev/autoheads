@@ -15,9 +15,22 @@ export type FilterState = {
 export interface InventoryFiltersProps {
   filters: FilterState;
   setFilters: React.Dispatch<React.SetStateAction<FilterState>>;
+  brands?: string[];
+  fuelTypes?: string[];
+  transmissions?: string[];
+  minYear?: number;
+  maxYear?: number;
 }
 
-export default function InventoryFilters({ filters, setFilters }: InventoryFiltersProps) {
+export default function InventoryFilters({
+  filters,
+  setFilters,
+  brands = ["Skoda", "BMW", "Porsche", "Mercedes-Benz", "Audi"],
+  fuelTypes = ["Petrol", "Diesel", "Electric", "Hybrid"],
+  transmissions = ["Automatic", "Manual"],
+  minYear = 2016,
+  maxYear = 2026,
+}: InventoryFiltersProps) {
   const [filtersOpen, setFiltersOpen] = useState(false);
 
   const { brand: selectedBrand, fuel: selectedFuel, transmission: selectedTrans, yearRange } = filters;
@@ -29,15 +42,15 @@ export default function InventoryFilters({ filters, setFilters }: InventoryFilte
   const isFiltered = selectedBrand !== "All Brands" || 
     selectedFuel !== "All Fuel Types" || 
     selectedTrans !== "All Transmissions" || 
-    yearRange[0] !== 2016 || 
-    yearRange[1] !== 2026;
+    yearRange[0] !== minYear || 
+    yearRange[1] !== maxYear;
 
   const resetFilters = () => {
     setFilters({
       brand: "All Brands",
       fuel: "All Fuel Types",
       transmission: "All Transmissions",
-      yearRange: [2016, 2026],
+      yearRange: [minYear, maxYear],
     });
   };
 
@@ -89,11 +102,9 @@ export default function InventoryFilters({ filters, setFilters }: InventoryFilte
               className="w-full appearance-none bg-[#111111]/5 dark:bg-white/5 border border-[#111111]/10 dark:border-white/10 rounded-xl pl-11 pr-10 py-3 text-xs md:text-sm font-medium text-[#111111] dark:text-white focus:outline-none focus:border-[#C8A45D] transition-colors cursor-pointer min-h-[44px]"
             >
               <option value="All Brands" className="bg-white dark:bg-[#1A1A1A]">All Brands</option>
-              <option value="Skoda" className="bg-white dark:bg-[#1A1A1A]">Skoda</option>
-              <option value="BMW" className="bg-white dark:bg-[#1A1A1A]">BMW</option>
-              <option value="Porsche" className="bg-white dark:bg-[#1A1A1A]">Porsche</option>
-              <option value="Mercedes-Benz" className="bg-white dark:bg-[#1A1A1A]">Mercedes-Benz</option>
-              <option value="Audi" className="bg-white dark:bg-[#1A1A1A]">Audi</option>
+              {brands.map((brand) => (
+                <option key={brand} value={brand} className="bg-white dark:bg-[#1A1A1A]">{brand}</option>
+              ))}
             </select>
             <ChevronDown size={14} className="absolute right-4 top-1/2 -translate-y-1/2 text-[#111111]/40 dark:text-white/40 pointer-events-none" />
           </div>
@@ -115,10 +126,9 @@ export default function InventoryFilters({ filters, setFilters }: InventoryFilte
               className="w-full appearance-none bg-[#111111]/5 dark:bg-white/5 border border-[#111111]/10 dark:border-white/10 rounded-xl pl-11 pr-10 py-3 text-xs md:text-sm font-medium text-[#111111] dark:text-white focus:outline-none focus:border-[#C8A45D] transition-colors cursor-pointer min-h-[44px]"
             >
               <option value="All Fuel Types" className="bg-white dark:bg-[#1A1A1A]">All Fuel Types</option>
-              <option value="Petrol" className="bg-white dark:bg-[#1A1A1A]">Petrol</option>
-              <option value="Diesel" className="bg-white dark:bg-[#1A1A1A]">Diesel</option>
-              <option value="Electric" className="bg-white dark:bg-[#1A1A1A]">Electric</option>
-              <option value="Hybrid" className="bg-white dark:bg-[#1A1A1A]">Hybrid</option>
+              {fuelTypes.map((fuel) => (
+                <option key={fuel} value={fuel} className="bg-white dark:bg-[#1A1A1A]">{fuel}</option>
+              ))}
             </select>
             <ChevronDown size={14} className="absolute right-4 top-1/2 -translate-y-1/2 text-[#111111]/40 dark:text-white/40 pointer-events-none" />
           </div>
@@ -140,8 +150,9 @@ export default function InventoryFilters({ filters, setFilters }: InventoryFilte
               className="w-full appearance-none bg-[#111111]/5 dark:bg-white/5 border border-[#111111]/10 dark:border-white/10 rounded-xl pl-11 pr-10 py-3 text-xs md:text-sm font-medium text-[#111111] dark:text-white focus:outline-none focus:border-[#C8A45D] transition-colors cursor-pointer min-h-[44px]"
             >
               <option value="All Transmissions" className="bg-white dark:bg-[#1A1A1A]">All Transmissions</option>
-              <option value="Automatic" className="bg-white dark:bg-[#1A1A1A]">Automatic</option>
-              <option value="Manual" className="bg-white dark:bg-[#1A1A1A]">Manual</option>
+              {transmissions.map((trans) => (
+                <option key={trans} value={trans} className="bg-white dark:bg-[#1A1A1A]">{trans}</option>
+              ))}
             </select>
             <ChevronDown size={14} className="absolute right-4 top-1/2 -translate-y-1/2 text-[#111111]/40 dark:text-white/40 pointer-events-none" />
           </div>
@@ -160,8 +171,8 @@ export default function InventoryFilters({ filters, setFilters }: InventoryFilte
           <div className="w-full h-[46px] bg-[#111111]/5 dark:bg-white/5 border border-[#111111]/10 dark:border-white/10 rounded-xl px-5 flex items-center touch-pan-y">
             <Slider
               range
-              min={2016}
-              max={2026}
+              min={minYear}
+              max={maxYear}
               value={yearRange}
               onChange={(val) => updateFilter("yearRange", val as number[])}
               trackStyle={{ backgroundColor: '#C8A45D', height: 4 }}

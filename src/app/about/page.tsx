@@ -33,7 +33,7 @@ export default function AboutPage() {
             <div className="inline-flex items-center gap-2.5 sm:gap-3">
               <span className="w-2 h-2 rounded-full bg-[#C8A45D] shadow-[0_0_10px_#C8A45D]" />
               <span className="text-[10px] sm:text-[11px] font-mono tracking-[0.2em] sm:tracking-[0.25em] uppercase font-semibold text-[#111111]/60 dark:text-white/60">
-                THE AUTOHEADS STORY
+                AUTOHEADS AUTOMOTIVE EXPERTS
               </span>
             </div>
             
@@ -43,18 +43,33 @@ export default function AboutPage() {
                 US
               </span>
             </h1>
+
+            <p className="text-sm sm:text-base font-serif italic text-[#C8A45D]">
+              Driven by Trust and Passion
+            </p>
             
             <div className="w-12 sm:w-16 h-[2px] bg-[#C8A45D]" />
 
-            <p className="text-xs sm:text-sm md:text-base text-[#111111]/70 dark:text-white/70 max-w-lg font-light leading-relaxed">
-              AutoHeads was founded on a simple principle: radical transparency in the premium pre-owned automotive market. We believe that buying a luxury vehicle should be as refined an experience as driving one.
-            </p>
+            <div className="space-y-3 text-xs sm:text-sm md:text-[15px] text-[#111111]/75 dark:text-white/75 max-w-xl font-light leading-relaxed">
+              <p>
+                Founded in 2020 by two automotive enthusiasts from Kerala, Autoheads Automotive Experts was born from a shared passion for automobiles and a vision to redefine the pre owned car buying experience.
+              </p>
+              <p>
+                What started as a passion driven initiative has grown into a dedicated team that shares one core belief: A great car deserves a great history, and every customer deserves complete confidence in their purchase.
+              </p>
+              <p>
+                At Autoheads, we measure our success not by the volume of cars we sell, but by the quality of every car we handpick. Our focus is strictly on sourcing low mileage vehicles with genuine ownership backgrounds, verified authorised OEM service records, and a clean history free from major accidents or flood damage.
+              </p>
+              <p>
+                Every vehicle that enters our collection undergoes a comprehensive diagnostic and physical evaluation. From auditing service records, mileage authenticity, and ownership details to inspecting mechanical health and body integrity, we scrutinize the details that truly matter. For us, transparency is not an added benefit, it is the very foundation of our business.
+              </p>
+            </div>
 
             <div className="flex items-center gap-4 pt-2">
-              <Link href="/inventory" className="w-full sm:w-auto">
-                <Button className="w-full sm:w-auto rounded-full bg-[#111111] dark:bg-white text-white dark:text-[#111111] hover:bg-[#333333] dark:hover:bg-gray-200 px-8 py-5 sm:py-6 text-[11px] uppercase tracking-[0.18em] font-semibold transition-all duration-300 group flex items-center justify-center gap-3 shadow-xl min-h-[48px]">
-                  EXPLORE INVENTORY
-                  <ArrowRight className="group-hover:translate-x-1 transition-transform" size={16} />
+              <Link href="/inventory">
+                <Button className="rounded-full bg-[#111111] dark:bg-white text-white dark:text-[#111111] hover:bg-[#333333] dark:hover:bg-gray-200 px-6 py-3 text-[11px] uppercase tracking-[0.16em] font-semibold transition-all duration-300 group inline-flex flex-row items-center justify-center gap-2 shadow-xl min-h-[42px]">
+                  <span>EXPLORE INVENTORY</span>
+                  <ArrowRight className="group-hover:translate-x-1 transition-transform shrink-0" size={14} />
                 </Button>
               </Link>
             </div>
@@ -70,8 +85,8 @@ export default function AboutPage() {
           >
             <div className="relative w-full h-full overflow-hidden group rounded-2xl sm:rounded-3xl lg:rounded-none">
               <Image 
-                src="/about-hero.png" 
-                alt="AutoHeads Luxury Showroom & Mercedes SUV" 
+                src="/about-hero-glc.png" 
+                alt="Polar White Mercedes-Benz GLC at AutoHeads" 
                 fill 
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover object-center scale-105 group-hover:scale-100 transition-transform duration-1000 ease-out"
@@ -82,11 +97,6 @@ export default function AboutPage() {
               <div className="absolute inset-y-0 left-0 w-20 sm:w-28 md:w-44 bg-gradient-to-r from-[#FAF8F4] dark:from-[#0B0B0C] via-[#FAF8F4]/50 dark:via-[#0B0B0C]/50 to-transparent pointer-events-none z-10" />
               <div className="absolute inset-x-0 top-0 h-16 sm:h-20 bg-gradient-to-b from-[#FAF8F4] dark:from-[#0B0B0C] to-transparent pointer-events-none z-10" />
               <div className="absolute inset-x-0 bottom-0 h-16 sm:h-20 bg-gradient-to-t from-[#FAF8F4] dark:from-[#0B0B0C] to-transparent pointer-events-none z-10" />
-
-              {/* Lower Right AH Monogram */}
-              <div className="absolute bottom-6 right-6 sm:bottom-8 sm:right-8 z-20 hidden sm:flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full border border-white/40 bg-black/20 backdrop-blur-md text-white font-heading text-xs font-bold tracking-tighter opacity-80">
-                AH
-              </div>
             </div>
           </motion.div>
 

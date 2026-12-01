@@ -121,7 +121,7 @@ export default function CarCard({
         {/* Top Floating Badge Bar */}
         <div className="relative z-10 p-4 sm:p-6 flex justify-between items-start w-full">
           {car.isNew && car.status !== 'Booked' ? (
-            <div className="bg-[#C8A45D]/20 backdrop-blur-md border border-[#C8A45D]/40 text-[#C8A45D] dark:text-[#E0BC75] text-[9px] sm:text-[10px] font-bold tracking-widest uppercase px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-md shadow-lg">
+            <div className="bg-[#C8A45D] text-black text-[9px] sm:text-[10px] font-bold tracking-widest uppercase px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-md shadow-lg">
               NEW ARRIVAL
             </div>
           ) : (

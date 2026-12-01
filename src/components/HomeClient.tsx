@@ -60,15 +60,15 @@ export default function HomeClient({ arrivingSoonCars }: { arrivingSoonCars: any
               India's premier destination for luxury pre-owned cars, handpicked for those who expect more from every drive.
             </p>
             
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
+            <div className="grid grid-cols-2 sm:flex sm:flex-row items-center gap-2.5 sm:gap-4 pt-2">
               <Link href="/inventory" className="w-full sm:w-auto">
-                <Button className="w-full sm:w-auto rounded-full bg-[#111111] dark:bg-white text-white dark:text-[#111111] hover:bg-[#333333] dark:hover:bg-gray-200 px-6 sm:px-8 py-5 sm:py-6 text-xs uppercase tracking-[0.16em] sm:tracking-[0.18em] font-semibold transition-all duration-300 group flex items-center justify-center gap-3 shadow-xl whitespace-nowrap min-h-[48px]">
+                <Button className="w-full sm:w-auto rounded-full bg-[#111111] dark:bg-white text-white dark:text-[#111111] hover:bg-[#333333] dark:hover:bg-gray-200 px-3 sm:px-8 py-3.5 sm:py-4 text-[10px] sm:text-xs uppercase tracking-[0.12em] sm:tracking-[0.18em] font-semibold transition-all duration-300 group flex flex-row items-center justify-center gap-1.5 sm:gap-2.5 shadow-xl whitespace-nowrap min-h-[44px] sm:min-h-[48px]">
                   <span>EXPLORE INVENTORY</span>
-                  <ArrowRight className="group-hover:translate-x-1 transition-transform shrink-0" size={16} />
+                  <ArrowRight className="group-hover:translate-x-1 transition-transform shrink-0 hidden xs:inline-block sm:inline-block" size={14} />
                 </Button>
               </Link>
               <Link href="/sell" className="w-full sm:w-auto">
-                <Button variant="outline" className="w-full sm:w-auto rounded-full border border-[#111111]/30 dark:border-white/30 bg-transparent text-[#111111] dark:text-white hover:bg-[#111111] hover:text-white dark:hover:bg-white dark:hover:text-[#111111] px-6 sm:px-8 py-5 sm:py-6 text-xs uppercase tracking-[0.16em] sm:tracking-[0.18em] font-semibold transition-all duration-300 whitespace-nowrap min-h-[48px] flex items-center justify-center">
+                <Button variant="outline" className="w-full sm:w-auto rounded-full border border-[#111111]/30 dark:border-white/30 bg-[#FAF8F4]/60 dark:bg-[#111111]/60 backdrop-blur-sm text-[#111111] dark:text-white hover:bg-[#111111] hover:text-white dark:hover:bg-white dark:hover:text-[#111111] px-3 sm:px-8 py-3.5 sm:py-4 text-[10px] sm:text-xs uppercase tracking-[0.12em] sm:tracking-[0.18em] font-semibold transition-all duration-300 whitespace-nowrap min-h-[44px] sm:min-h-[48px] flex items-center justify-center">
                   SELL YOUR CAR
                 </Button>
               </Link>
@@ -118,7 +118,7 @@ export default function HomeClient({ arrivingSoonCars }: { arrivingSoonCars: any
               />
               
               {/* Mobile overlay for text legibility */}
-              <div className="absolute inset-0 bg-[#FAF8F4]/50 dark:bg-[#111111]/70 lg:hidden z-10" />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#FAF8F4]/90 via-[#FAF8F4]/70 to-[#FAF8F4]/90 dark:from-[#111111]/90 dark:via-[#111111]/75 dark:to-[#111111]/95 lg:hidden z-10" />
 
               {/* Soft Seamless Gradient Blends */}
               <div className="absolute inset-y-0 left-0 w-32 md:w-56 bg-gradient-to-r from-[#FAF8F4] dark:from-[#111111] via-[#FAF8F4]/50 dark:via-[#111111]/50 to-transparent pointer-events-none z-10 hidden lg:block" />

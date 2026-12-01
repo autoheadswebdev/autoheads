@@ -65,7 +65,7 @@ export default function ContactPage() {
                 OR
               </span>
               <a href="https://wa.me/917034226675" target="_blank" rel="noreferrer" className="w-full sm:w-auto">
-                <Button variant="outline" className="w-full sm:w-auto rounded-full border border-[#111111]/20 dark:border-white/20 bg-transparent text-[#111111] dark:text-white hover:bg-[#111111] hover:text-white dark:hover:bg-white dark:hover:text-[#111111] px-7 sm:px-8 py-5 sm:py-6 text-[11px] uppercase tracking-[0.18em] font-semibold transition-all duration-300 flex items-center justify-center gap-3 min-h-[48px]">
+                <Button className="w-full sm:w-auto rounded-full bg-[#111111] dark:bg-white text-white dark:text-[#111111] hover:bg-[#333333] dark:hover:bg-gray-200 px-7 sm:px-8 py-5 sm:py-6 text-[11px] uppercase tracking-[0.18em] font-semibold transition-all duration-300 flex items-center justify-center gap-3 shadow-xl min-h-[48px]">
                   <FaWhatsapp size={16} className="text-[#25D366]" />
                   WHATSAPP US
                 </Button>
@@ -83,8 +83,8 @@ export default function ContactPage() {
           >
             <div className="relative w-full h-full overflow-hidden group rounded-2xl sm:rounded-3xl lg:rounded-none">
               <Image 
-                src="/contact-hero.png" 
-                alt="Luxury Black Mercedes SUV Showroom" 
+                src="/contact-hero-mini.png" 
+                alt="MINI Cooper Countryman S at AutoHeads" 
                 fill 
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover object-center scale-105 group-hover:scale-100 transition-transform duration-1000 ease-out"
@@ -95,11 +95,6 @@ export default function ContactPage() {
               <div className="absolute inset-y-0 left-0 w-20 sm:w-28 md:w-44 bg-gradient-to-r from-[#FAF8F4] dark:from-[#0B0B0C] via-[#FAF8F4]/50 dark:via-[#0B0B0C]/50 to-transparent pointer-events-none z-10" />
               <div className="absolute inset-x-0 top-0 h-16 sm:h-20 bg-gradient-to-b from-[#FAF8F4] dark:from-[#0B0B0C] to-transparent pointer-events-none z-10" />
               <div className="absolute inset-x-0 bottom-0 h-16 sm:h-20 bg-gradient-to-t from-[#FAF8F4] dark:from-[#0B0B0C] to-transparent pointer-events-none z-10" />
-
-              {/* Lower Right AH Monogram */}
-              <div className="absolute bottom-6 right-6 sm:bottom-8 sm:right-8 z-20 hidden sm:flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full border border-white/40 bg-black/20 backdrop-blur-md text-white font-heading text-xs font-bold tracking-tighter opacity-80">
-                AH
-              </div>
             </div>
           </motion.div>
 
@@ -392,7 +387,7 @@ export default function ContactPage() {
               Experience our luxury collection in person at our Panthavoor, Changaramkulam showroom.
             </p>
             <a 
-              href="https://www.google.com/maps?daddr=SH-69,+Panthavoor+Palam,+Changaramkulam,+Alamcode,+Kerala+679585" 
+              href="https://maps.app.goo.gl/DvXaXtXJJVmGL6GVA" 
               target="_blank" 
               rel="noreferrer"
             >
@@ -435,10 +430,10 @@ export default function ContactPage() {
             {/* Bottom Floating Google Maps Direct Action Bar */}
             <div className="absolute bottom-5 right-5 left-5 z-20 flex flex-wrap justify-between items-center gap-4">
               <div className="bg-black/60 backdrop-blur-md px-4 py-2 rounded-xl border border-white/10 text-white text-xs font-mono hidden sm:block">
-                📍 10.7620° N, 75.9850° E
+                📍 10.7493° N, 76.0234° E
               </div>
               <a 
-                href="https://www.google.com/maps?daddr=SH-69,+Panthavoor+Palam,+Changaramkulam,+Alamcode,+Kerala+679585" 
+                href="https://maps.app.goo.gl/DvXaXtXJJVmGL6GVA" 
                 target="_blank" 
                 rel="noreferrer"
                 className="bg-[#C8A45D] hover:bg-[#b8944d] text-black text-xs font-semibold uppercase tracking-wider px-6 py-3.5 rounded-xl backdrop-blur-md shadow-2xl transition-all flex items-center gap-2 font-heading"
