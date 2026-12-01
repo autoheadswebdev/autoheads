@@ -126,7 +126,7 @@ export default function AboutPage() {
                   TRANSPARENCY
                 </h4>
                 <p className="text-[11px] text-[#111111]/60 dark:text-white/60 leading-relaxed font-light">
-                  Clear pricing, detailed history, and complete peace of mind.
+                  Honest communication, verified information and clear practices. No hidden stories, no misleading promises.
                 </p>
               </div>
 
@@ -139,7 +139,7 @@ export default function AboutPage() {
                   QUALITY
                 </h4>
                 <p className="text-[11px] text-[#111111]/60 dark:text-white/60 leading-relaxed font-light">
-                  Handpicked vehicles that meet our rigorous quality standards.
+                  Uncompromising standards in every vehicle and service we offer. Excellence is never negotiable.
                 </p>
               </div>
 
@@ -152,7 +152,7 @@ export default function AboutPage() {
                   EXPERTISE
                 </h4>
                 <p className="text-[11px] text-[#111111]/60 dark:text-white/60 leading-relaxed font-light">
-                  A team of automotive experts dedicated to your satisfaction.
+                  Driven by automotive enthusiasts and skilled professionals with a genuine passion for automobiles.
                 </p>
               </div>
 
@@ -165,7 +165,7 @@ export default function AboutPage() {
                   TRUST
                 </h4>
                 <p className="text-[11px] text-[#111111]/60 dark:text-white/60 leading-relaxed font-light">
-                  Built relationships, not just transactions. Your trust drives us.
+                  Building lasting relationships through integrity, accountability and a commitment to customer peace of mind.
                 </p>
               </div>
 
@@ -181,7 +181,7 @@ export default function AboutPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: 0.1 }}
-              className="bg-white dark:bg-[#131315] text-[#111111] dark:text-white p-8 rounded-3xl border border-[#111111]/10 dark:border-white/10 shadow-xl relative overflow-hidden flex-1 flex flex-col justify-center"
+              className="bg-white dark:bg-[#131315] text-[#111111] dark:text-white p-6 sm:p-8 rounded-3xl border border-[#111111]/10 dark:border-white/10 shadow-xl relative overflow-hidden flex-1 flex flex-col justify-center"
             >
               <span className="font-mono text-7xl text-[#111111]/5 dark:text-white/5 font-extrabold absolute right-6 top-3 pointer-events-none">
                 01
@@ -195,10 +195,25 @@ export default function AboutPage() {
                   OUR MISSION
                 </span>
               </div>
+
+              <h3 className="text-sm sm:text-base font-heading font-semibold text-[#111111] dark:text-white mb-3 pl-0 sm:pl-14">
+                Building a More Transparent Automotive Industry.
+              </h3>
               
-              <p className="text-xs md:text-sm text-[#111111]/70 dark:text-white/70 font-light leading-relaxed pl-14">
-                To elevate the standard of used car sales through uncompromising quality control, transparent processes, and exceptional customer experience.
-              </p>
+              <div className="space-y-2.5 text-xs md:text-sm text-[#111111]/70 dark:text-white/70 font-light leading-relaxed pl-0 sm:pl-14">
+                <p>
+                  At Autoheads, our mission is to challenge the lack of transparency in the automotive industry and create an environment where customers can make every automotive decision with confidence and peace of mind.
+                </p>
+                <p>
+                  We believe honesty, quality and professional standards should be at the heart of every automotive business. Our commitment is to raise these standards across the industry through ethical practices, dependable services and customer first experiences.
+                </p>
+                <p>
+                  Over the next decade, we aim to expand Autoheads into multiple automotive verticals, including professional bodyshops, mechanical workshops, premium detailing studios and specialised automotive services, bringing every aspect of automotive care under one trusted brand.
+                </p>
+                <p>
+                  Our mission is not simply to grow a business. It is to contribute towards a better automotive ecosystem where transparency becomes the standard, quality becomes the commitment and customer peace of mind becomes the priority.
+                </p>
+              </div>
             </motion.div>
 
             {/* Card 02 - OUR PROMISE */}
@@ -207,7 +222,7 @@ export default function AboutPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: 0.2 }}
-              className="bg-white dark:bg-[#131315] text-[#111111] dark:text-white p-8 rounded-3xl border border-[#111111]/10 dark:border-white/10 shadow-xl relative overflow-hidden flex-1 flex flex-col justify-center"
+              className="bg-white dark:bg-[#131315] text-[#111111] dark:text-white p-6 sm:p-8 rounded-3xl border border-[#111111]/10 dark:border-white/10 shadow-xl relative overflow-hidden flex-1 flex flex-col justify-center"
             >
               <span className="font-mono text-7xl text-[#111111]/5 dark:text-white/5 font-extrabold absolute right-6 top-3 pointer-events-none">
                 02
@@ -221,10 +236,25 @@ export default function AboutPage() {
                   OUR PROMISE
                 </span>
               </div>
+
+              <h3 className="text-sm sm:text-base font-heading font-semibold text-[#111111] dark:text-white mb-3 pl-0 sm:pl-14">
+                Your Trust. Our Responsibility.
+              </h3>
               
-              <p className="text-xs md:text-sm text-[#111111]/70 dark:text-white/70 font-light leading-relaxed pl-14">
-                Every vehicle meets our rigorous 150-point inspection criteria so you can drive with complete confidence.
-              </p>
+              <div className="space-y-2.5 text-xs md:text-sm text-[#111111]/70 dark:text-white/70 font-light leading-relaxed pl-0 sm:pl-14">
+                <p>
+                  At Autoheads, we promise to put our customers' interests before everything else. We are committed to honest communication, complete transparency and uncompromising quality in every vehicle, product and service we offer.
+                </p>
+                <p>
+                  We will never compromise on our standards for the sake of a sale, hide important information or make promises we cannot stand behind.
+                </p>
+                <p>
+                  From the vehicles we select to the services we deliver, every decision will reflect our commitment to integrity, professionalism and customer satisfaction.
+                </p>
+                <p>
+                  We promise to stand behind what we offer, be transparent in what we deliver and earn your trust through every experience. Because at Autoheads, your peace of mind is not just our promise, it is our responsibility.
+                </p>
+              </div>
             </motion.div>
 
           </div>
@@ -241,7 +271,7 @@ export default function AboutPage() {
           transition={{ duration: 0.6 }}
           className="bg-white dark:bg-[#131315] border border-[#111111]/10 dark:border-white/10 rounded-2xl p-6 md:p-8 shadow-xl"
         >
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 items-center">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 items-center">
             
             {/* Stat 1 */}
             <div className="flex items-center gap-4">
@@ -249,8 +279,8 @@ export default function AboutPage() {
                 <Car size={22} />
               </div>
               <div>
-                <div className="text-2xl font-bold font-mono text-[#111111] dark:text-white">150+</div>
-                <div className="text-[10px] text-[#111111]/60 dark:text-white/60 uppercase tracking-widest">POINT INSPECTION</div>
+                <div className="text-2xl font-bold font-mono text-[#111111] dark:text-white">200+</div>
+                <div className="text-[10px] text-[#111111]/60 dark:text-white/60 uppercase tracking-widest">CHECK POINTS</div>
               </div>
             </div>
 
@@ -261,7 +291,7 @@ export default function AboutPage() {
               </div>
               <div>
                 <div className="text-2xl font-bold font-mono text-[#111111] dark:text-white">100%</div>
-                <div className="text-[10px] text-[#111111]/60 dark:text-white/60 uppercase tracking-widest">VERIFIED VEHICLES</div>
+                <div className="text-[10px] text-[#111111]/60 dark:text-white/60 uppercase tracking-widest">VERIFIED VEHICLES &amp; DOCUMENTS</div>
               </div>
             </div>
 
@@ -271,7 +301,7 @@ export default function AboutPage() {
                 <Users size={22} />
               </div>
               <div>
-                <div className="text-2xl font-bold font-mono text-[#111111] dark:text-white">5000+</div>
+                <div className="text-2xl font-bold font-mono text-[#111111] dark:text-white">1000+</div>
                 <div className="text-[10px] text-[#111111]/60 dark:text-white/60 uppercase tracking-widest">HAPPY CUSTOMERS</div>
               </div>
             </div>
@@ -279,22 +309,11 @@ export default function AboutPage() {
             {/* Stat 4 */}
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-2xl border border-[#C8A45D]/40 bg-[#C8A45D]/10 text-[#C8A45D] flex items-center justify-center shrink-0">
-                <Car size={22} />
-              </div>
-              <div>
-                <div className="text-2xl font-bold font-mono text-[#111111] dark:text-white">2500+</div>
-                <div className="text-[10px] text-[#111111]/60 dark:text-white/60 uppercase tracking-widest">CARS SOLD</div>
-              </div>
-            </div>
-
-            {/* Stat 5 */}
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-2xl border border-[#C8A45D]/40 bg-[#C8A45D]/10 text-[#C8A45D] flex items-center justify-center shrink-0">
                 <Star size={22} />
               </div>
               <div>
                 <div className="text-2xl font-bold font-mono text-[#111111] dark:text-white">4.9/5</div>
-                <div className="text-[10px] text-[#111111]/60 dark:text-white/60 uppercase tracking-widest">CUSTOMER RATING</div>
+                <div className="text-[10px] text-[#111111]/60 dark:text-white/60 uppercase tracking-widest">CUSTOMERS RATING</div>
               </div>
             </div>
 

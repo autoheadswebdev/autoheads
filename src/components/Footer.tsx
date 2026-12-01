@@ -30,7 +30,7 @@ export default function Footer() {
               </div>
             </Link>
             <p className="text-[#111111]/60 dark:text-white/60 text-xs sm:text-sm leading-relaxed mb-6 sm:mb-8 max-w-sm transition-colors duration-500">
-              India's finest collection of premium pre-owned luxury automobiles. Experience uncompromised quality, transparent pricing, and unparalleled customer service.
+              Autoheads Automotive Experts – Where automotive passion meets trust and transparency. Discover a carefully curated collection of premium pre-owned automobiles, backed by verified histories, uncompromising quality standards, transparent pricing and a commitment to exceptional customer experience.
             </p>
             <div className="flex gap-3 sm:gap-4">
               <a href="https://instagram.com/autoheads_automotive" target="_blank" rel="noreferrer" className="w-11 h-11 sm:w-10 sm:h-10 rounded-full bg-[#111111]/5 dark:bg-white/5 flex items-center justify-center hover:bg-[#E1306C] hover:text-white transition-colors border border-[#111111]/10 dark:border-white/10 text-[#111111]/80 dark:text-white/80" aria-label="AutoHeads Instagram">
