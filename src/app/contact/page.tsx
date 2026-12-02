@@ -210,7 +210,28 @@ export default function ContactPage() {
                 We'll Get Back to You
               </h2>
 
-              <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+              <form
+                className="space-y-6"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  const subjectLabels: Record<string, string> = {
+                    buy: "Buy a Pre-Owned Car",
+                    sell: "Sell / Trade Your Car",
+                    test_drive: "Schedule Test Drive",
+                    general: "General Inquiry",
+                  };
+                  const lines = [
+                    "Hello AutoHeads, I have an inquiry:",
+                    formData.fullName ? `Name: ${formData.fullName}` : "",
+                    formData.phone ? `Phone: ${formData.phone}` : "",
+                    formData.email ? `Email: ${formData.email}` : "",
+                    formData.subject ? `Subject: ${subjectLabels[formData.subject] || formData.subject}` : "",
+                    formData.message ? `Message: ${formData.message}` : "",
+                  ].filter(Boolean);
+                  const text = encodeURIComponent(lines.join("\n"));
+                  window.open(`https://wa.me/917034226675?text=${text}`, "_blank", "noopener,noreferrer");
+                }}
+              >
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <input 
