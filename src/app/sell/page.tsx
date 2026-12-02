@@ -60,7 +60,7 @@ export default function SellCarPage() {
     <div className="bg-[#FAF8F4] dark:bg-[#111111] text-[#111111] dark:text-white min-h-screen selection:bg-[#C8A45D] selection:text-white transition-colors duration-500 font-sans overflow-x-hidden">
       
       {/* 1. HERO SECTION (100% Reference Mockup Match) */}
-      <section className="relative w-full min-h-[80vh] sm:min-h-[85vh] pt-20 sm:pt-24 md:pt-26 lg:pt-28 pb-8 sm:pb-12 px-4 sm:px-6 lg:px-12 flex flex-col justify-between items-center overflow-hidden">
+      <section className="relative w-full lg:min-h-[85vh] pt-24 sm:pt-26 lg:pt-28 pb-10 lg:pb-12 px-4 sm:px-6 lg:px-12 flex flex-col justify-between items-center overflow-hidden">
         <div className="max-w-[1600px] w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10 flex-grow">
           
           {/* Hero Left (Typography) */}
@@ -126,8 +126,8 @@ export default function SellCarPage() {
           >
             <div className="relative w-full h-full overflow-hidden group rounded-2xl sm:rounded-3xl lg:rounded-none">
               <Image 
-                src="/sell-hero.png" 
-                alt="Luxury SUV in Neoclassical Estate" 
+                src="/about-hero-glc.png" 
+                alt="Polar White Mercedes-Benz GLC at AutoHeads" 
                 fill 
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover object-center scale-105 group-hover:scale-100 transition-transform duration-1000 ease-out"
@@ -180,60 +180,49 @@ export default function SellCarPage() {
 
       {/* 3. PROMISE & TRUST STATISTICS BAR (Matching Reference Image) */}
       <section className="py-12 px-6 lg:px-12 max-w-[1600px] mx-auto w-full">
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 items-center">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 items-center">
           
           {/* Stat 1 */}
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full border border-[#111111]/15 dark:border-white/15 flex items-center justify-center shrink-0 text-[#111111] dark:text-white">
-              <IndianRupee size={16} />
+              <Gauge size={16} />
             </div>
             <div>
-              <div className="text-base font-bold font-heading text-[#111111] dark:text-white">₹500Cr+</div>
-              <div className="text-[10px] text-[#111111]/60 dark:text-white/60 uppercase tracking-wider">Vehicle Value Processed</div>
+              <div className="text-base font-bold font-heading text-[#111111] dark:text-white">200+</div>
+              <div className="text-[10px] text-[#111111]/60 dark:text-white/60 uppercase tracking-wider">Check Points</div>
             </div>
           </div>
 
           {/* Stat 2 */}
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full border border-[#111111]/15 dark:border-white/15 flex items-center justify-center shrink-0 text-[#111111] dark:text-white">
-              <Users size={16} />
+              <ShieldCheck size={16} />
             </div>
             <div>
-              <div className="text-base font-bold font-heading text-[#111111] dark:text-white">5,000+</div>
-              <div className="text-[10px] text-[#111111]/60 dark:text-white/60 uppercase tracking-wider">Successful Sales</div>
+              <div className="text-base font-bold font-heading text-[#111111] dark:text-white">100%</div>
+              <div className="text-[10px] text-[#111111]/60 dark:text-white/60 uppercase tracking-wider">Verified Vehicles &amp; Documents</div>
             </div>
           </div>
 
           {/* Stat 3 */}
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full border border-[#111111]/15 dark:border-white/15 flex items-center justify-center shrink-0 text-[#111111] dark:text-white">
-              <Clock size={16} />
+              <Users size={16} />
             </div>
             <div>
-              <div className="text-base font-bold font-heading text-[#111111] dark:text-white">48 Hours</div>
-              <div className="text-[10px] text-[#111111]/60 dark:text-white/60 uppercase tracking-wider">Average Offer Time</div>
+              <div className="text-base font-bold font-heading text-[#111111] dark:text-white">1000+</div>
+              <div className="text-[10px] text-[#111111]/60 dark:text-white/60 uppercase tracking-wider">Happy Customers</div>
             </div>
           </div>
 
           {/* Stat 4 */}
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full border border-[#111111]/15 dark:border-white/15 flex items-center justify-center shrink-0 text-[#111111] dark:text-white">
-              <ShieldCheck size={16} />
-            </div>
-            <div>
-              <div className="text-base font-bold font-heading text-[#111111] dark:text-white">100%</div>
-              <div className="text-[10px] text-[#111111]/60 dark:text-white/60 uppercase tracking-wider">Secure Documentation</div>
-            </div>
-          </div>
-
-          {/* Stat 5 */}
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full border border-[#111111]/15 dark:border-white/15 flex items-center justify-center shrink-0 text-[#111111] dark:text-white">
               <Star size={16} />
             </div>
             <div>
-              <div className="text-base font-bold font-heading text-[#111111] dark:text-white">4.9 / 5</div>
-              <div className="text-[10px] text-[#111111]/60 dark:text-white/60 uppercase tracking-wider">Customer Rating</div>
+              <div className="text-base font-bold font-heading text-[#111111] dark:text-white">4.9/5</div>
+              <div className="text-[10px] text-[#111111]/60 dark:text-white/60 uppercase tracking-wider">Customers Rating</div>
             </div>
           </div>
 

@@ -86,6 +86,8 @@ export default function Footer() {
                   <a href="tel:+917034226675" className="hover:text-[#C8A45D] transition-colors">+91 7034 226675</a>
                   <span>•</span>
                   <a href="tel:+919072226675" className="hover:text-[#C8A45D] transition-colors">+91 9072 226675</a>
+                  <span>•</span>
+                  <a href="tel:+919539226675" className="hover:text-[#C8A45D] transition-colors">+91 9539 226675</a>
                 </div>
               </li>
               <li className="flex items-center gap-4">
@@ -94,7 +96,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-4">
                 <Clock size={18} className="text-[#C8A45D] shrink-0" />
-                <span className="text-[#111111]/60 dark:text-white/60 text-sm transition-colors duration-500">Mon-Sat, 9:00 AM – 7:00 PM</span>
+                <span className="text-[#111111]/60 dark:text-white/60 text-sm transition-colors duration-500">Mon-Sun, 10:00 AM – 7:00 PM</span>
               </li>
             </ul>
           </div>

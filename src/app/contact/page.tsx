@@ -24,7 +24,7 @@ export default function ContactPage() {
     <div className="bg-[#FAF8F4] dark:bg-[#0B0B0C] text-[#111111] dark:text-white min-h-screen selection:bg-[#C8A45D] selection:text-white transition-colors duration-500 font-sans overflow-x-hidden">
       
       {/* 1. HERO SECTION (Matching Reference Mockup 100%) */}
-      <section className="relative w-full min-h-[80vh] sm:min-h-[85vh] pt-20 sm:pt-24 md:pt-26 lg:pt-28 pb-8 sm:pb-12 px-4 sm:px-6 lg:px-12 flex flex-col justify-between items-center overflow-hidden">
+      <section className="relative w-full lg:min-h-[85vh] pt-24 sm:pt-26 lg:pt-28 pb-10 lg:pb-12 px-4 sm:px-6 lg:px-12 flex flex-col justify-between items-center overflow-hidden">
         <div className="max-w-[1600px] w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10 flex-grow">
           
           {/* Hero Left (Typography) */}

@@ -32,7 +32,7 @@ export default function HomeClient({ arrivingSoonCars }: { arrivingSoonCars: any
     <div ref={containerRef} className="flex flex-col w-full bg-[#FAF8F4] dark:bg-[#111111] text-[#111111] dark:text-white overflow-x-hidden selection:bg-[#C8A45D] selection:text-white transition-colors duration-500">
       
       {/* 1. CINEMATIC HERO (Matching Mockup 100%) */}
-      <section className="relative w-full min-h-[100dvh] pt-20 sm:pt-24 md:pt-26 lg:pt-28 pb-8 px-4 sm:px-6 lg:px-12 flex flex-col justify-between items-center overflow-hidden">
+      <section className="relative w-full lg:min-h-[100dvh] pt-24 sm:pt-26 lg:pt-28 pb-10 lg:pb-8 px-4 sm:px-6 lg:px-12 flex flex-col justify-between items-center overflow-hidden">
         <div className="max-w-[1600px] w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center relative z-10 flex-grow">
           
           {/* Hero Left (Typography) */}
@@ -188,7 +188,7 @@ export default function HomeClient({ arrivingSoonCars }: { arrivingSoonCars: any
             <div className="absolute left-1/2 top-0 bottom-0 w-px bg-[#111111]/10 dark:bg-white/10 hidden md:block" />
 
             {[
-              { title: "150-Point Inspection", desc: "Absolute mechanical perfection guaranteed by certified experts.", icon: ShieldCheck, align: "left" },
+              { title: "200+ Point Inspection", desc: "Absolute mechanical perfection guaranteed by certified experts.", icon: ShieldCheck, align: "left" },
               { title: "Transparent Pricing", desc: "No hidden fees. Just honest, market-driven valuation.", icon: Zap, align: "right" },
               { title: "Finance Assistance", desc: "Seamless loan approvals with competitive interest rates tailored to you.", icon: Activity, align: "left" },
               { title: "Documentation Support", desc: "100% transparent paperwork and seamless RTO transfer.", icon: CheckCircle, align: "right" },
