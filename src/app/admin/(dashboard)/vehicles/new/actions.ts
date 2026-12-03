@@ -1,6 +1,7 @@
 "use server";
 
 import { createClient } from '@supabase/supabase-js';
+import { revalidatePath } from 'next/cache';
 
 export async function addVehicle(formData: FormData) {
   try {
@@ -92,6 +93,9 @@ export async function addVehicle(formData: FormData) {
       const { error: imageInsertError } = await supabase.from('vehicle_images').insert(imageRecords);
       if (imageInsertError) throw imageInsertError;
     }
+
+    revalidatePath('/');
+    revalidatePath('/inventory');
 
     return { success: true };
   } catch (err: any) {

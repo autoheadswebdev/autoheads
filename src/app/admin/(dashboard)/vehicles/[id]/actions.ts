@@ -1,6 +1,7 @@
 "use server";
 
 import { createClient } from '@supabase/supabase-js';
+import { revalidatePath } from 'next/cache';
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -47,6 +48,10 @@ export async function updateVehicle(id: string, formData: FormData) {
 
     if (updateError) throw updateError;
 
+    revalidatePath('/');
+    revalidatePath('/inventory');
+    revalidatePath(`/inventory/${id}`);
+
     return { success: true };
   } catch (err: any) {
     console.error("Error in updateVehicle:", err);
@@ -77,6 +82,9 @@ export async function deleteVehicle(id: string) {
     // 2. Delete the vehicle record (cascades to vehicle_images)
     const { error: deleteError } = await supabase.from('vehicles').delete().eq('id', id);
     if (deleteError) throw deleteError;
+
+    revalidatePath('/');
+    revalidatePath('/inventory');
 
     return { success: true };
   } catch (err: any) {
