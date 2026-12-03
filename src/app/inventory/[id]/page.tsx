@@ -70,6 +70,7 @@ export default async function CarDetailsPage({ params }: { params: Promise<{ id:
       engine: vehicle.engine_specs || vehicle.engine_capacity,
       driveType: vehicle.drive_type,
       registrationYear: vehicle.registration_year?.toString(),
+      ownership: vehicle.ownership || "1st Owner",
       roadTax: "Lifetime", // Default fallback
     }
   };

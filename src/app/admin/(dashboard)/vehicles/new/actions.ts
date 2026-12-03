@@ -73,6 +73,7 @@ export async function addVehicle(formData: FormData) {
         engine_specs,
         drive_type,
         registration_year,
+        ownership: (formData.get('ownership') as string) || '1st Owner',
         featured_image,
       }
     ]).select().single();

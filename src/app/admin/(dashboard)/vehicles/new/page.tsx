@@ -29,6 +29,7 @@ export default function AddVehiclePage() {
     engine_specs: "",
     drive_type: "RWD",
     registration_year: "",
+    ownership: "1st Owner",
   });
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -68,6 +69,7 @@ export default function AddVehiclePage() {
       data.append('interior_color', formData.interior_color);
       data.append('engine_specs', formData.engine_specs);
       data.append('drive_type', formData.drive_type);
+      data.append('ownership', formData.ownership);
       if (formData.registration_year) {
         data.append('registration_year', String(formData.registration_year));
       }
@@ -199,6 +201,16 @@ export default function AddVehiclePage() {
                 <option value="Arriving Soon">Arriving Soon</option>
                 <option value="Booked">Booked</option>
                 <option value="Sold">Sold</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-[#111111]/70 dark:text-white/70 mb-1.5">Ownership</label>
+              <select className="w-full px-4 py-2.5 rounded-xl bg-[#111111]/5 dark:bg-white/5 border border-[#111111]/10 dark:border-white/10 text-sm focus:outline-none focus:border-[#C8A45D] [&>option]:text-[#111111] [&>option]:dark:text-[#111111]" value={formData.ownership} onChange={e => setFormData({...formData, ownership: e.target.value})}>
+                <option value="1st Owner">1st Owner</option>
+                <option value="2nd Owner">2nd Owner</option>
+                <option value="3rd Owner">3rd Owner</option>
+                <option value="4th+ Owner">4th+ Owner</option>
+                <option value="Unregistered">Unregistered</option>
               </select>
             </div>
           </div>

@@ -24,6 +24,7 @@ export async function updateVehicle(id: string, formData: FormData) {
     const engine_specs = formData.get('engine_specs') as string;
     const drive_type = formData.get('drive_type') as string;
     const registration_year = formData.get('registration_year') ? Number(formData.get('registration_year')) : null;
+    const ownership = (formData.get('ownership') as string) || '1st Owner';
 
     const { error: updateError } = await supabase.from('vehicles').update({
       make,
@@ -41,6 +42,7 @@ export async function updateVehicle(id: string, formData: FormData) {
       engine_specs,
       drive_type,
       registration_year,
+      ownership,
     }).eq('id', id);
 
     if (updateError) throw updateError;

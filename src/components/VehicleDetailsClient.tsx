@@ -32,6 +32,7 @@ interface VehicleDetailsProps {
       engine: string;
       driveType: string;
       registrationYear: string;
+      ownership?: string;
       roadTax: string;
     };
   };
@@ -225,6 +226,10 @@ export default function VehicleDetailsClient({ car }: VehicleDetailsProps) {
                 <div className="flex justify-between sm:flex-col border-b border-[#111111]/10 dark:border-white/10 pb-3">
                   <span className="text-xs sm:text-sm text-[#111111]/50 dark:text-white/50 mb-1">Registration Year</span>
                   <span className="font-semibold text-sm sm:text-base text-[#111111] dark:text-white">{car.specs.registrationYear || 'N/A'}</span>
+                </div>
+                <div className="flex justify-between sm:flex-col border-b border-[#111111]/10 dark:border-white/10 pb-3">
+                  <span className="text-xs sm:text-sm text-[#111111]/50 dark:text-white/50 mb-1">Ownership</span>
+                  <span className="font-semibold text-sm sm:text-base text-[#111111] dark:text-white">{car.specs.ownership || 'N/A'}</span>
                 </div>
               </div>
             </div>
