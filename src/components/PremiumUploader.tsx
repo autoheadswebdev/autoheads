@@ -28,7 +28,7 @@ const CATEGORY_LABELS: Record<UploadCategory, string> = {
 };
 
 const MAX_IMAGES = 25;
-const MAX_IMAGE_SIZE = 10 * 1024 * 1024; // 10MB
+const MAX_IMAGE_SIZE = 50 * 1024 * 1024; // 50MB
 const MAX_DOC_SIZE = 20 * 1024 * 1024; // 20MB
 const MAX_VIDEO_SIZE = 100 * 1024 * 1024; // 100MB
 

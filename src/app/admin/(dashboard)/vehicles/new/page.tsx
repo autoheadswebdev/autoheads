@@ -146,7 +146,7 @@ export default function AddVehiclePage() {
                 </label>
               </div>
             </div>
-            <p className="text-xs text-[#111111]/50 dark:text-white/50">First image will be used as the featured image. Recommended: 16:9 ratio, Max 10MB per image.</p>
+            <p className="text-xs text-[#111111]/50 dark:text-white/50">First image will be used as the featured image. Recommended: 16:9 ratio, Max 50MB per image.</p>
           </div>
         </div>
 

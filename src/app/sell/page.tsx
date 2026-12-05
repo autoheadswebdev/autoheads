@@ -335,7 +335,17 @@ export default function SellCarPage() {
                     <label htmlFor="model" className="absolute left-0 -top-3.5 text-xs text-[#111111]/60 dark:text-white/60 transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-black/40 dark:peer-placeholder-shown:text-white/40 peer-placeholder-shown:top-3 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-[#C8A45D]">Model *</label>
                   </div>
                   <div className="group relative">
-                    <input required type="text" name="vehicle_number" id="vehicleNumber" className="peer w-full bg-transparent border-b border-[#111111]/20 dark:border-white/20 px-0 py-3 text-[#111111] dark:text-white placeholder-transparent focus:outline-none focus:border-[#C8A45D] transition-colors" placeholder="Vehicle Number" />
+                    <input
+                      required
+                      type="text"
+                      name="vehicle_number"
+                      id="vehicleNumber"
+                      onInput={(e) => {
+                        e.currentTarget.value = e.currentTarget.value.toUpperCase();
+                      }}
+                      className="peer w-full bg-transparent border-b border-[#111111]/20 dark:border-white/20 px-0 py-3 text-[#111111] dark:text-white placeholder-transparent focus:outline-none focus:border-[#C8A45D] transition-colors uppercase"
+                      placeholder="Vehicle Number"
+                    />
                     <label htmlFor="vehicleNumber" className="absolute left-0 -top-3.5 text-xs text-[#111111]/60 dark:text-white/60 transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-black/40 dark:peer-placeholder-shown:text-white/40 peer-placeholder-shown:top-3 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-[#C8A45D]">Vehicle Number *</label>
                   </div>
                   <div className="group relative">

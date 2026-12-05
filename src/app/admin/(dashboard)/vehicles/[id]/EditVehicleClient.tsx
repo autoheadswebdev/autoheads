@@ -82,8 +82,7 @@ export default function EditVehicleClient({ vehicle }: { vehicle: any }) {
       if (result.error) throw new Error(result.error);
       
       alert("Vehicle deleted successfully.");
-      router.push("/admin/vehicles");
-      router.refresh();
+      router.replace("/admin/vehicles");
     } catch (err: any) {
       alert("Error deleting vehicle: " + err.message);
       setDeleting(false);
