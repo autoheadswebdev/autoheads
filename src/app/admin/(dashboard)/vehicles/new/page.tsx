@@ -6,6 +6,7 @@ import { addVehicle } from "./actions";
 import { ArrowLeft, Upload, Loader2 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import { createClient } from "@/lib/supabase/client";
 
 export default function AddVehiclePage() {
   const router = useRouter();
@@ -73,10 +74,28 @@ export default function AddVehiclePage() {
       if (formData.registration_year) {
         data.append('registration_year', String(formData.registration_year));
       }
-      
-      imageFiles.forEach(file => {
-        data.append('images', file);
-      });
+
+      // Upload images directly from browser to Supabase Storage to bypass Vercel's 4.5MB Server Action body limit
+      const supabase = createClient();
+      const uploadedUrls: string[] = [];
+      for (const file of imageFiles) {
+        const fileExt = file.name.split('.').pop() || 'jpg';
+        const fileName = `${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExt}`;
+        const { error: uploadError } = await supabase.storage
+          .from('vehicle-gallery')
+          .upload(fileName, file);
+
+        if (uploadError) {
+          throw new Error(`Image upload failed (${file.name}): ${uploadError.message}`);
+        }
+
+        const { data: { publicUrl } } = supabase.storage
+          .from('vehicle-gallery')
+          .getPublicUrl(fileName);
+        uploadedUrls.push(publicUrl);
+      }
+
+      data.append('image_urls', JSON.stringify(uploadedUrls));
 
       const result = await addVehicle(data);
 

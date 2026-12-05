@@ -29,9 +29,10 @@ export async function addVehicle(formData: FormData) {
     const drive_type = formData.get('drive_type') as string;
     const registration_year = formData.get('registration_year') ? Number(formData.get('registration_year')) : null;
     
-    const imageFiles = formData.getAll('images') as File[];
+    const preUploadedRaw = formData.get('image_urls') as string | null;
+    const uploadedUrls: string[] = preUploadedRaw ? JSON.parse(preUploadedRaw) : [];
 
-    const uploadedUrls: string[] = [];
+    const imageFiles = formData.getAll('images') as File[];
 
     // Handle Image Uploads from server side
     for (const imageFile of imageFiles) {
