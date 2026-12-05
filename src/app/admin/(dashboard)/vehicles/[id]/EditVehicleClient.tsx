@@ -29,6 +29,7 @@ export default function EditVehicleClient({ vehicle }: { vehicle: any }) {
     drive_type: vehicle.drive_type || "RWD",
     registration_year: vehicle.registration_year || "",
     ownership: vehicle.ownership || "1st Owner",
+    registration_number: vehicle.registration_number || "",
   });
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -52,6 +53,7 @@ export default function EditVehicleClient({ vehicle }: { vehicle: any }) {
       data.append('engine_specs', formData.engine_specs);
       data.append('drive_type', formData.drive_type);
       data.append('ownership', formData.ownership);
+      data.append('registration_number', formData.registration_number);
       if (formData.registration_year) {
         data.append('registration_year', String(formData.registration_year));
       }
@@ -184,6 +186,10 @@ export default function EditVehicleClient({ vehicle }: { vehicle: any }) {
                 <option value="4th+ Owner">4th+ Owner</option>
                 <option value="Unregistered">Unregistered</option>
               </select>
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-[#111111]/70 dark:text-white/70 mb-1.5">Registration</label>
+              <input type="text" className="w-full px-4 py-2.5 rounded-xl bg-[#111111]/5 dark:bg-white/5 border border-[#111111]/10 dark:border-white/10 text-sm focus:outline-none focus:border-[#C8A45D] uppercase" placeholder="e.g. KL 01 AB 1234" value={formData.registration_number} onChange={e => setFormData({...formData, registration_number: e.target.value.toUpperCase()})} />
             </div>
           </div>
         </div>
