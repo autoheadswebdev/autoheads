@@ -13,9 +13,9 @@
   --color-brand-gold: #C8A45D;
   --color-brand-gold-light: #E0BC75;
 
-  --font-heading: var(--font-outfit), sans-serif;
-  --font-body: var(--font-inter), sans-serif;
-  --font-mono: var(--font-space-grotesk), monospace;
+  --font-heading: "Outfit", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "Space Grotesk", monospace;
   --font-serif: "Playfair Display", Georgia, serif;
 }
 
