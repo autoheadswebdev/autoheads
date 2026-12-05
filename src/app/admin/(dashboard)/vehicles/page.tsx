@@ -1,7 +1,8 @@
 import { createClient } from "@/lib/supabase/server";
 import Link from "next/link";
 import Image from "next/image";
-import { Plus, Edit, Trash2 } from "lucide-react";
+import { Plus, Edit } from "lucide-react";
+import DeleteVehicleButton from "@/components/DeleteVehicleButton";
 
 export default async function AdminVehiclesPage() {
   const supabase = await createClient();
@@ -89,10 +90,7 @@ export default async function AdminVehiclesPage() {
                         >
                           <Edit size={16} />
                         </Link>
-                        {/* Note: Delete logic will be handled via client component later */}
-                        <button className="p-2 text-[#111111]/60 dark:text-white/60 hover:text-red-500 hover:bg-red-500/10 rounded-lg transition-colors">
-                          <Trash2 size={16} />
-                        </button>
+                        <DeleteVehicleButton id={vehicle.id} name={`${vehicle.make} ${vehicle.model}`} />
                       </div>
                     </td>
                   </tr>

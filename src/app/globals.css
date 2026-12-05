@@ -20,6 +20,7 @@
 }
 
 :root {
+  color-scheme: light;
   --background: var(--color-brand-soft);
   --foreground: var(--color-brand-graphite);
   --card: #FFFFFF;
@@ -28,6 +29,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --background: #111111;
   --foreground: #FFFFFF;
   --card: #1B1B1B;

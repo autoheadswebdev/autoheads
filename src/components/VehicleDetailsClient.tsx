@@ -103,7 +103,7 @@ export default function VehicleDetailsClient({ car }: VehicleDetailsProps) {
                     alt={`${car.brand} ${car.model}`}
                     fill
                     sizes="(max-width: 1024px) 100vw, 65vw"
-                    className="object-cover transition-transform duration-500"
+                    className="object-contain transition-transform duration-500"
                     priority
                   />
                 ) : (
@@ -299,7 +299,7 @@ export default function VehicleDetailsClient({ car }: VehicleDetailsProps) {
 
                   <div className="grid grid-cols-2 gap-2.5 pt-2">
                     <a href="tel:+917034226675" className="w-full">
-                      <Button variant="outline" className="w-full text-xs font-semibold uppercase tracking-wider rounded-xl flex items-center justify-center gap-1.5 min-h-[44px] border-[#111111]/20 dark:border-white/20">
+                      <Button variant="outline" className="w-full text-xs font-semibold uppercase tracking-wider rounded-xl flex items-center justify-center gap-1.5 min-h-[44px] text-[#111111] dark:text-white border-[#111111]/20 dark:border-white/20 hover:bg-[#111111]/5 dark:hover:bg-white/10">
                         <PhoneCall size={15} /> Call
                       </Button>
                     </a>

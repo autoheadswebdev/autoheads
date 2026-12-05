@@ -218,7 +218,7 @@ export default function AddVehiclePage() {
             </div>
             <div>
               <label className="block text-xs font-medium text-[#111111]/70 dark:text-white/70 mb-1.5">Status</label>
-              <select className="w-full px-4 py-2.5 rounded-xl bg-[#111111]/5 dark:bg-white/5 border border-[#111111]/10 dark:border-white/10 text-sm focus:outline-none focus:border-[#C8A45D] [&>option]:text-[#111111] [&>option]:dark:text-[#111111]" value={formData.status} onChange={e => setFormData({...formData, status: e.target.value})}>
+              <select className="w-full px-4 py-2.5 rounded-xl bg-[#111111]/5 dark:bg-white/5 border border-[#111111]/10 dark:border-white/10 text-sm focus:outline-none focus:border-[#C8A45D]" value={formData.status} onChange={e => setFormData({...formData, status: e.target.value})}>
                 <option value="Available">Available</option>
                 <option value="Arriving Soon">Arriving Soon</option>
                 <option value="Booked">Booked</option>
@@ -227,7 +227,7 @@ export default function AddVehiclePage() {
             </div>
             <div>
               <label className="block text-xs font-medium text-[#111111]/70 dark:text-white/70 mb-1.5">Ownership</label>
-              <select className="w-full px-4 py-2.5 rounded-xl bg-[#111111]/5 dark:bg-white/5 border border-[#111111]/10 dark:border-white/10 text-sm focus:outline-none focus:border-[#C8A45D] [&>option]:text-[#111111] [&>option]:dark:text-[#111111]" value={formData.ownership} onChange={e => setFormData({...formData, ownership: e.target.value})}>
+              <select className="w-full px-4 py-2.5 rounded-xl bg-[#111111]/5 dark:bg-white/5 border border-[#111111]/10 dark:border-white/10 text-sm focus:outline-none focus:border-[#C8A45D]" value={formData.ownership} onChange={e => setFormData({...formData, ownership: e.target.value})}>
                 <option value="1st Owner">1st Owner</option>
                 <option value="2nd Owner">2nd Owner</option>
                 <option value="3rd Owner">3rd Owner</option>
