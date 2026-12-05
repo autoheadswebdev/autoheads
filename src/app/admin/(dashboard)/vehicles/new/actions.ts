@@ -3,6 +3,40 @@
 import { createClient } from '@supabase/supabase-js';
 import { revalidatePath } from 'next/cache';
 
+export async function getSignedUploadUrls(files: { name: string }[]) {
+  const supabase = createClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.SUPABASE_SERVICE_ROLE_KEY!
+  );
+
+  const results: { path: string; token: string; publicUrl: string }[] = [];
+
+  for (const file of files) {
+    const fileExt = file.name.split('.').pop() || 'jpg';
+    const filePath = `${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExt}`;
+
+    const { data, error } = await supabase.storage
+      .from('vehicle-gallery')
+      .createSignedUploadUrl(filePath);
+
+    if (error || !data) {
+      return { error: error?.message || 'Failed to create upload URL' };
+    }
+
+    const { data: { publicUrl } } = supabase.storage
+      .from('vehicle-gallery')
+      .getPublicUrl(filePath);
+
+    results.push({
+      path: data.path,
+      token: data.token,
+      publicUrl,
+    });
+  }
+
+  return { urls: results };
+}
+
 export async function addVehicle(formData: FormData) {
   try {
     // We use the Service Role Key on the server backend to completely bypass RLS.

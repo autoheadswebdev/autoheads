@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { addVehicle } from "./actions";
+import { addVehicle, getSignedUploadUrls } from "./actions";
 import { ArrowLeft, Upload, Loader2 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
@@ -75,24 +75,27 @@ export default function AddVehiclePage() {
         data.append('registration_year', String(formData.registration_year));
       }
 
-      // Upload images directly from browser to Supabase Storage to bypass Vercel's 4.5MB Server Action body limit
-      const supabase = createClient();
+      // Upload images directly to Supabase Storage using server-signed URLs (bypasses both Vercel 4.5MB limit and Storage RLS)
       const uploadedUrls: string[] = [];
-      for (const file of imageFiles) {
-        const fileExt = file.name.split('.').pop() || 'jpg';
-        const fileName = `${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExt}`;
-        const { error: uploadError } = await supabase.storage
-          .from('vehicle-gallery')
-          .upload(fileName, file);
-
-        if (uploadError) {
-          throw new Error(`Image upload failed (${file.name}): ${uploadError.message}`);
+      if (imageFiles.length > 0) {
+        const signedRes = await getSignedUploadUrls(imageFiles.map(f => ({ name: f.name })));
+        if (signedRes.error || !signedRes.urls) {
+          throw new Error(signedRes.error || "Failed to prepare image uploads");
         }
 
-        const { data: { publicUrl } } = supabase.storage
-          .from('vehicle-gallery')
-          .getPublicUrl(fileName);
-        uploadedUrls.push(publicUrl);
+        const supabase = createClient();
+        for (let i = 0; i < imageFiles.length; i++) {
+          const file = imageFiles[i];
+          const { path, token, publicUrl } = signedRes.urls[i];
+          const { error: uploadError } = await supabase.storage
+            .from('vehicle-gallery')
+            .uploadToSignedUrl(path, token, file);
+
+          if (uploadError) {
+            throw new Error(`Image upload failed (${file.name}): ${uploadError.message}`);
+          }
+          uploadedUrls.push(publicUrl);
+        }
       }
 
       data.append('image_urls', JSON.stringify(uploadedUrls));
