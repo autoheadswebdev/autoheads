@@ -4,7 +4,7 @@ import React, { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle, ShieldCheck, Zap, Activity, Car, IndianRupee, Users } from "lucide-react";
+import { ArrowRight, CheckCircle, ShieldCheck, Zap, Activity, Car, Star, Users } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import ShowroomCarousel from "@/components/ShowroomCarousel";
 
@@ -83,9 +83,9 @@ export default function HomeClient({ arrivingSoonCars }: { arrivingSoonCars: any
             >
               {[
                 { icon: Car, val: "200+", label: "Premium Cars" },
-                { icon: ShieldCheck, val: "165+", label: "Quality Checks" },
-                { icon: IndianRupee, val: "100%", label: "Transparent" },
-                { icon: Users, val: "5000+", label: "Happy Clients" },
+                { icon: ShieldCheck, val: "200+", label: "Quality Checks" },
+                { icon: Star, val: "4.9/5", label: "Rating" },
+                { icon: Users, val: "1000+", label: "Happy Clients" },
               ].map((stat, i) => (
                 <div key={i} className="flex items-center gap-2.5 sm:gap-3">
                   <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#111111]/20 dark:border-white/20 flex items-center justify-center shrink-0 text-[#111111] dark:text-white">
