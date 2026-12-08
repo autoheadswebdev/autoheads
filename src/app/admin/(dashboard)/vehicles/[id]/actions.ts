@@ -50,6 +50,27 @@ export async function updateVehicle(id: string, formData: FormData) {
 
     if (updateError) throw updateError;
 
+    // Update gallery images if provided
+    const imageUrlsRaw = formData.get('image_urls') as string | null;
+    if (imageUrlsRaw !== null) {
+      const updatedUrls: string[] = JSON.parse(imageUrlsRaw);
+      const featured_image = updatedUrls.length > 0 ? updatedUrls[0] : null;
+
+      await supabase.from('vehicles').update({ featured_image }).eq('id', id);
+      await supabase.from('vehicle_images').delete().eq('vehicle_id', id);
+
+      if (updatedUrls.length > 0) {
+        const imageRecords = updatedUrls.map((url, index) => ({
+          vehicle_id: id,
+          image_url: url,
+          is_primary: index === 0,
+          display_order: index,
+        }));
+        const { error: imgErr } = await supabase.from('vehicle_images').insert(imageRecords);
+        if (imgErr) throw imgErr;
+      }
+    }
+
     revalidatePath('/');
     revalidatePath('/inventory');
     revalidatePath(`/inventory/${id}`);

@@ -3,7 +3,9 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { updateVehicle, deleteVehicle } from "./actions";
-import { ArrowLeft, Loader2, Trash2 } from "lucide-react";
+import { getSignedUploadUrls } from "../new/actions";
+import { createClient } from "@/lib/supabase/client";
+import { ArrowLeft, Loader2, Trash2, Upload } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -11,6 +13,39 @@ export default function EditVehicleClient({ vehicle }: { vehicle: any }) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [deleting, setDeleting] = useState(false);
+
+  const initialGallery: string[] =
+    vehicle.vehicle_images && vehicle.vehicle_images.length > 0
+      ? [...vehicle.vehicle_images]
+          .sort((a: any, b: any) => (a.display_order ?? 0) - (b.display_order ?? 0))
+          .map((img: any) => img.image_url)
+      : vehicle.featured_image
+      ? [vehicle.featured_image]
+      : [];
+
+  const [existingImages, setExistingImages] = useState<string[]>(initialGallery);
+  const [newImageFiles, setNewImageFiles] = useState<File[]>([]);
+  const [newImagePreviews, setNewImagePreviews] = useState<string[]>([]);
+
+  const handleNewImagesChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files) {
+      const files = Array.from(e.target.files);
+      setNewImageFiles((prev) => [...prev, ...files]);
+      setNewImagePreviews((prev) => [...prev, ...files.map((f) => URL.createObjectURL(f))]);
+    }
+  };
+
+  const removeExistingImage = (index: number) => {
+    setExistingImages((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  const removeNewImage = (index: number) => {
+    setNewImageFiles((prev) => prev.filter((_, i) => i !== index));
+    setNewImagePreviews((prev) => {
+      URL.revokeObjectURL(prev[index]);
+      return prev.filter((_, i) => i !== index);
+    });
+  };
 
   const [formData, setFormData] = useState({
     make: vehicle.make || "",
@@ -57,6 +92,29 @@ export default function EditVehicleClient({ vehicle }: { vehicle: any }) {
       if (formData.registration_year) {
         data.append('registration_year', String(formData.registration_year));
       }
+
+      // Upload any newly added images directly to Supabase Storage
+      const uploadedNewUrls: string[] = [];
+      if (newImageFiles.length > 0) {
+        const signedRes = await getSignedUploadUrls(newImageFiles.map((f) => ({ name: f.name })));
+        if (signedRes.error || !signedRes.urls) {
+          throw new Error(signedRes.error || "Failed to prepare image uploads");
+        }
+        const supabase = createClient();
+        for (let i = 0; i < newImageFiles.length; i++) {
+          const file = newImageFiles[i];
+          const { path, token, publicUrl } = signedRes.urls[i];
+          const { error: uploadError } = await supabase.storage
+            .from('vehicle-gallery')
+            .uploadToSignedUrl(path, token, file);
+          if (uploadError) {
+            throw new Error(`Image upload failed (${file.name}): ${uploadError.message}`);
+          }
+          uploadedNewUrls.push(publicUrl);
+        }
+      }
+
+      data.append('image_urls', JSON.stringify([...existingImages, ...uploadedNewUrls]));
 
       const result = await updateVehicle(vehicle.id, data);
 
@@ -112,16 +170,67 @@ export default function EditVehicleClient({ vehicle }: { vehicle: any }) {
 
       <form onSubmit={handleSubmit} className="space-y-6 sm:space-y-8">
         
-        {/* Notice about images */}
-        <div className="bg-[#111111]/5 dark:bg-white/5 p-4 rounded-xl border border-[#111111]/10 dark:border-white/10 text-sm text-[#111111]/70 dark:text-white/70">
-          <strong>Note:</strong> Editing the image gallery for existing vehicles is currently locked. The existing gallery images are preserved.
-          {vehicle.featured_image && (
-            <div className="mt-4 flex gap-4">
-              <div className="w-24 h-16 rounded-lg bg-black/10 relative overflow-hidden">
-                <Image src={vehicle.featured_image} alt="Featured" fill className="object-cover" />
+        {/* Vehicle Images */}
+        <div className="bg-white dark:bg-[#131315] p-4 sm:p-6 rounded-2xl border border-[#111111]/10 dark:border-white/10 shadow-sm">
+          <h2 className="text-xs sm:text-sm font-semibold tracking-widest uppercase text-[#111111] dark:text-white mb-4">Vehicle Images</h2>
+          <div className="space-y-4">
+            <div className="flex flex-wrap gap-3 sm:gap-4">
+              {existingImages.map((url, idx) => (
+                <div key={`existing-${idx}`} className="w-32 sm:w-40 h-28 sm:h-32 rounded-xl bg-[#111111]/5 dark:bg-white/5 border border-[#111111]/10 dark:border-white/10 relative overflow-hidden group">
+                  <Image src={url} alt={`Vehicle ${idx + 1}`} fill sizes="160px" className="object-cover" />
+                  <button
+                    type="button"
+                    onClick={() => removeExistingImage(idx)}
+                    className="absolute top-2 right-2 bg-red-500 text-white rounded-full p-1.5 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity min-w-[28px] min-h-[28px] flex items-center justify-center shadow-md"
+                    aria-label={`Remove photo ${idx + 1}`}
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                  </button>
+                  {idx === 0 && (
+                    <div className="absolute bottom-0 left-0 right-0 bg-black/60 text-white text-[9px] sm:text-[10px] uppercase font-bold text-center py-0.5 sm:py-1">
+                      Featured
+                    </div>
+                  )}
+                </div>
+              ))}
+              {newImagePreviews.map((preview, idx) => (
+                <div key={`new-${idx}`} className="w-32 sm:w-40 h-28 sm:h-32 rounded-xl bg-[#111111]/5 dark:bg-white/5 border border-[#C8A45D]/40 relative overflow-hidden group">
+                  <Image src={preview} alt={`New ${idx + 1}`} fill sizes="160px" className="object-cover" />
+                  <button
+                    type="button"
+                    onClick={() => removeNewImage(idx)}
+                    className="absolute top-2 right-2 bg-red-500 text-white rounded-full p-1.5 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity min-w-[28px] min-h-[28px] flex items-center justify-center shadow-md"
+                    aria-label={`Remove new photo ${idx + 1}`}
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                  </button>
+                  {existingImages.length === 0 && idx === 0 && (
+                    <div className="absolute bottom-0 left-0 right-0 bg-black/60 text-white text-[9px] sm:text-[10px] uppercase font-bold text-center py-0.5 sm:py-1">
+                      Featured
+                    </div>
+                  )}
+                </div>
+              ))}
+              <div className="w-32 sm:w-40 h-28 sm:h-32 rounded-xl bg-[#111111]/5 dark:bg-white/5 border-2 border-dashed border-[#111111]/20 dark:border-white/20 relative flex items-center justify-center">
+                <input
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  id="edit-image-upload"
+                  className="hidden"
+                  onChange={handleNewImagesChange}
+                />
+                <label
+                  htmlFor="edit-image-upload"
+                  className="flex flex-col items-center justify-center w-full h-full cursor-pointer hover:bg-[#111111]/5 dark:hover:bg-white/5 transition-colors p-2 text-center"
+                >
+                  <Upload size={24} className="text-[#111111]/40 dark:text-white/40 mb-2" />
+                  <span className="text-xs font-medium text-[#111111]/60 dark:text-white/60">Add Images</span>
+                </label>
               </div>
             </div>
-          )}
+            <p className="text-xs text-[#111111]/50 dark:text-white/50">First image will be used as the featured image. Max 50MB per image.</p>
+          </div>
         </div>
 
         {/* Basic Details */}

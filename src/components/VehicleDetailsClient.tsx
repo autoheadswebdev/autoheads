@@ -1,11 +1,11 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { 
   ChevronLeft, ChevronRight, Calendar, Gauge, Fuel, 
-  Settings2, MessageSquare, PhoneCall, Phone
+  Settings2, MessageSquare, PhoneCall, Phone, X, Maximize2
 } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { Button } from "@/components/ui/Button";
@@ -41,7 +41,31 @@ interface VehicleDetailsProps {
 
 export default function VehicleDetailsClient({ car }: VehicleDetailsProps) {
   const [activeImage, setActiveImage] = useState(0);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const touchStartX = useRef<number | null>(null);
+
+  // Preload all gallery images in the background for instant arrow navigation
+  useEffect(() => {
+    car.images.forEach((src) => {
+      const img = new window.Image();
+      img.src = src;
+    });
+  }, [car.images]);
+
+  useEffect(() => {
+    if (!isFullscreen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsFullscreen(false);
+      if (e.key === "ArrowRight") setActiveImage((prev) => (prev === car.images.length - 1 ? 0 : prev + 1));
+      if (e.key === "ArrowLeft") setActiveImage((prev) => (prev === 0 ? car.images.length - 1 : prev - 1));
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isFullscreen, car.images.length]);
 
   const nextImage = () => {
     setActiveImage((prev) => (prev === car.images.length - 1 ? 0 : prev + 1));
@@ -99,14 +123,24 @@ export default function VehicleDetailsClient({ car }: VehicleDetailsProps) {
                 onTouchEnd={handleTouchEnd}
               >
                 {car.images.length > 0 ? (
-                  <Image 
-                    src={car.images[activeImage]} 
-                    alt={`${car.brand} ${car.model}`}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 65vw"
-                    className="object-contain transition-transform duration-500"
-                    priority
-                  />
+                  <button
+                    type="button"
+                    onClick={() => setIsFullscreen(true)}
+                    className="relative w-full h-full block cursor-zoom-in focus:outline-none"
+                    aria-label="View full screen image"
+                  >
+                    <Image 
+                      src={car.images[activeImage]} 
+                      alt={`${car.brand} ${car.model}`}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 65vw"
+                      className="object-contain transition-transform duration-500"
+                      priority
+                    />
+                    <span className="absolute bottom-3 right-3 bg-black/60 text-white p-2 rounded-full backdrop-blur-md opacity-80 hover:opacity-100 transition-opacity">
+                      <Maximize2 size={16} />
+                    </span>
+                  </button>
                 ) : (
                   <div className="w-full h-full flex items-center justify-center text-[#111111]/40 dark:text-white/40">No Image Available</div>
                 )}
@@ -354,6 +388,68 @@ export default function VehicleDetailsClient({ car }: VehicleDetailsProps) {
           </a>
         </div>
       </div>
+      {/* Fullscreen Image Lightbox */}
+      {isFullscreen && car.images.length > 0 && (
+        <div
+          className="fixed inset-0 z-[100] bg-black/95 backdrop-blur-md flex items-center justify-center p-2 sm:p-6"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          onClick={() => setIsFullscreen(false)}
+        >
+          <button
+            type="button"
+            onClick={() => setIsFullscreen(false)}
+            className="absolute top-4 right-4 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+            aria-label="Close fullscreen view"
+          >
+            <X size={22} />
+          </button>
+
+          {car.images.length > 1 && (
+            <>
+              <div className="absolute top-5 left-5 z-20 bg-black/60 text-white text-xs sm:text-sm font-mono px-3 py-1 rounded-full">
+                {activeImage + 1} / {car.images.length}
+              </div>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  prevImage();
+                }}
+                className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+                aria-label="Previous photo"
+              >
+                <ChevronLeft size={24} />
+              </button>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  nextImage();
+                }}
+                className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+                aria-label="Next photo"
+              >
+                <ChevronRight size={24} />
+              </button>
+            </>
+          )}
+
+          <div
+            className="relative w-full h-full max-w-6xl max-h-[88vh]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <Image
+              src={car.images[activeImage]}
+              alt={`${car.brand} ${car.model} fullscreen`}
+              fill
+              sizes="100vw"
+              className="object-contain"
+              priority
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

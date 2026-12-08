@@ -10,7 +10,14 @@ export default async function EditVehiclePage({ params }: { params: Promise<{ id
 
   const { data: vehicle, error } = await supabase
     .from('vehicles')
-    .select('*')
+    .select(`
+      *,
+      vehicle_images (
+        id,
+        image_url,
+        display_order
+      )
+    `)
     .eq('id', id)
     .single();
 
